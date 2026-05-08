@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Best Friend 💖</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to bottom,#000000,#170010,#2b001d);
+}
+
+/* STARS */
+
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+
+    0%{opacity:0.2;}
+    50%{opacity:1;}
+    100%{opacity:0.2;}
+
+}
+
+/* HEARTS */
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.heart{
+    position:absolute;
+    bottom:-20px;
+    color:#ff4d88;
+    animation:float linear infinite;
+    opacity:0.8;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:0;
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-120vh) scale(1.6);
+        opacity:0;
+    }
+
+}
+
+/* DANCING CHARACTERS */
+
+.top-left{
+    position:fixed;
+    top:10px;
+    left:10px;
+    width:120px;
+    z-index:10;
+    animation:dance1 2s infinite ease-in-out;
+}
+
+.top-right{
+    position:fixed;
+    top:10px;
+    right:10px;
+    width:120px;
+    z-index:10;
+    animation:dance2 2s infinite ease-in-out;
+}
+
+.bottom-left{
+    position:fixed;
+    bottom:10px;
+    left:10px;
+    width:120px;
+    z-index:10;
+    animation:dance1 2s infinite ease-in-out;
+}
+
+.bottom-right{
+    position:fixed;
+    bottom:10px;
+    right:10px;
+    width:120px;
+    z-index:10;
+    animation:dance2 2s infinite ease-in-out;
+}
+
+@keyframes dance1{
+
+    0%{
+        transform:translateY(0px) rotate(-4deg);
+    }
+
+    50%{
+        transform:translateY(-15px) rotate(4deg);
+    }
+
+    100%{
+        transform:translateY(0px) rotate(-4deg);
+    }
+
+}
+
+@keyframes dance2{
+
+    0%{
+        transform:translateY(0px) rotate(4deg);
+    }
+
+    50%{
+        transform:translateY(-15px) rotate(-4deg);
+    }
+
+    100%{
+        transform:translateY(0px) rotate(4deg);
+    }
+
+}
+
+/* MAIN CARD */
+
+.card{
+    position:relative;
+    z-index:5;
+    width:90%;
+    max-width:430px;
+    padding:30px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,0.1);
+    text-align:center;
+    box-shadow:0 0 50px rgba(255,77,136,0.5);
+    animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* TITLE */
+
+.title{
+    color:#ff99cc;
+    font-size:2rem;
+    margin-bottom:20px;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+
+    from{
+        text-shadow:0 0 10px #ff4d88;
+    }
+
+    to{
+        text-shadow:0 0 25px #ff99cc;
+    }
+
+}
+
+/* SLIDES */
+
+.slide{
+    display:none;
+    color:white;
+    font-size:1rem;
+    line-height:1.9;
+    animation:slideIn 1s ease;
+}
+
+.slide.active{
+    display:block;
+}
+
+@keyframes slideIn{
+
+    from{
+        opacity:0;
+        transform:translateX(60px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+
+}
+
+/* TRANSITION SLIDES */
+
+.final-slide{
+    text-align:center;
+}
+
+.molang{
+    font-size:5rem;
+    animation:molangDance 1s infinite alternate;
+}
+
+@keyframes molangDance{
+
+    0%{
+        transform:translateY(0) rotate(-5deg);
+    }
+
+    100%{
+        transform:translateY(-10px) rotate(5deg);
+    }
+
+}
+
+.final-text{
+    margin-top:20px;
+    font-size:1.5rem;
+    color:#ffb3d9;
+    font-weight:bold;
+    animation:glow 2s infinite alternate;
+}
+
+/* BUTTON */
+
+button{
+    border:none;
+    padding:14px 24px;
+    border-radius:30px;
+    background:linear-gradient(45deg,#ff4d88,#ff99cc);
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    margin-top:25px;
+    transition:0.3s;
+    box-shadow:0 0 20px rgba(255,77,136,0.5);
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* FOOTER */
+
+.footer{
+    margin-top:20px;
+    color:#ffb3d9;
+    font-size:0.9rem;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+
+<audio id="bgMusic" loop>
+    <source src="hassen.m4a" type="audio/mpeg">
+</audio>
+
+<!-- DANCERS -->
+
+<img src="white.gif" class="top-left">
+
+<img src="white.gif" class="top-right">
+
+<img src="cute-dancing.gif" class="bottom-left">
+
+<img src="cute-dancing.gif" class="bottom-right">
+
+<!-- STARS -->
+
+<div class="stars" id="stars"></div>
+
+<!-- HEARTS -->
+
+<div class="hearts" id="hearts"></div>
+
+<!-- MAIN CARD -->
+
+<div class="card">
+
+    <h1 class="title">
+        For My Best Friend 💖
+    </h1>
+
+    <!-- Slide 1 -->
+
+    <div class="slide active">
+
+        <h2>💖 Hey Bestie 💖</h2><br>
+
+        Sometimes people enter life
+        and quietly make everything feel lighter.<br><br>
+
+        Thank you for being one of those people for me. 🌸
+
+    </div>
+
+    <!-- Transition -->
+
+    <div class="slide final-slide">
+
+        <div class="molang">
+            ✨🌙✨
+        </div>
+
+        <div class="final-text">
+            Some people are rare treasures 💫
+        </div>
+
+    </div>
+
+    <!-- Slide 2 -->
+
+    <div class="slide">
+
+        Your kindness feels comforting,
+        your smile feels peaceful,
+        and your presence makes ordinary moments special. 💕
+
+    </div>
+
+    <!-- Transition -->
+
+    <div class="slide final-slide">
+
+        <div class="molang">
+            🧸💖🐰
+        </div>
+
+        <div class="final-text">
+            Happiness looks better with you 🌸
+        </div>
+
+    </div>
+
+    <!-- Slide 3 -->
+
+    <div class="slide">
+
+        No matter how busy life gets,
+        I hope you never forget
+        how beautiful and valuable you truly are. ✨
+
+    </div>
+
+    <!-- Transition -->
+
+    <div class="slide final-slide">
+
+        <div class="molang">
+            ⭐💞⭐
+        </div>
+
+        <div class="final-text">
+            You deserve endless smiles 🌷
+        </div>
+
+    </div>
+
+    <!-- Slide 4 -->
+
+    <div class="slide">
+
+        Thank you for caring,
+        supporting,
+        listening,
+        and simply being yourself.<br><br>
+
+        You really are unforgettable. 💖
+
+    </div>
+
+    <!-- Ending -->
+
+    <div class="slide final-slide">
+
+        <div class="molang">
+            🐰🌹
+        </div>
+
+        <div class="final-text">
+            Best Friends Forever 💖
+        </div>
+
+    </div>
+
+    <!-- Final Credit -->
+
+    <div class="slide final-slide">
+
+        <div class="molang">
+            🌸💖✨
+        </div>
+
+        <div class="final-text">
+            Made with ❤️ by Akhilesh
+        </div>
+
+    </div>
+
+    <!-- BUTTON -->
+
+    <button onclick="nextSlide()">
+        Next Message ✨
+    </button>
+
+    <div class="footer">
+        Tap anywhere once for music 🎵
+    </div>
+
+</div>
+
+<script>
+
+/* MUSIC */
+
+document.addEventListener("click", function () {
+
+    let music = document.getElementById("bgMusic");
+
+    music.play();
+
+}, { once:true });
+
+/* STARS */
+
+const stars = document.getElementById("stars");
+
+for(let i=0;i<100;i++){
+
+    const star = document.createElement("div");
+
+    star.classList.add("star");
+
+    star.style.left = Math.random()*100+"vw";
+
+    star.style.top = Math.random()*100+"vh";
+
+    star.style.animationDuration = (Math.random()*3+2)+"s";
+
+    stars.appendChild(star);
+
+}
+
+/* HEARTS */
+
+const heartsContainer = document.getElementById("hearts");
+
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random()*100+"vw";
+
+    heart.style.fontSize = (Math.random()*20+15)+"px";
+
+    heart.style.animationDuration = (Math.random()*5+5)+"s";
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(()=>{
+
+        heart.remove();
+
+    },10000);
+
+}
+
+setInterval(createHeart,300);
+
+/* SLIDES */
+
+const slides = document.querySelectorAll(".slide");
+
+let currentSlide = 0;
+
+function nextSlide(){
+
+    slides[currentSlide].classList.remove("active");
+
+    currentSlide++;
+
+    if(currentSlide >= slides.length){
+
+        currentSlide = 0;
+
+    }
+
+    slides[currentSlide].classList.add("active");
+
+}
+
+</script>
+
+</body>
+</html>
